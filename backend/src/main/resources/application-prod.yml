@@ -1,0 +1,16 @@
+springdoc:
+  swagger-ui:
+    enabled: false
+  api-docs:
+    enabled: false
+
+app:
+  cookie:
+    secure: ${COOKIE_SECURE:true}
+  email:
+    provider: ${APP_EMAIL_PROVIDER:smtp}
+
+logging:
+  level:
+    com.placementcopilot: INFO
+    org.springframework.security: WARN
