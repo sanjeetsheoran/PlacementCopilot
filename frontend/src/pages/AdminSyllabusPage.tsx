@@ -35,6 +35,13 @@ export function AdminSyllabusPage() {
   const [subOrder, setSubOrder] = useState('1');
   const [subMinutes, setSubMinutes] = useState('45');
 
+  // Learning Resource form
+  const [resTitle, setResTitle] = useState('');
+  const [resUrl, setResUrl] = useState('');
+  const [resType, setResType] = useState<'ARTICLE' | 'VIDEO' | 'DOCUMENTATION' | 'PRACTICE' | 'NOTES'>('ARTICLE');
+  const [resDifficulty, setResDifficulty] = useState<'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED'>('INTERMEDIATE');
+  const [resOrder, setResOrder] = useState('1');
+
   // Domain-topic mapping state
   const [mappingDomainId, setMappingDomainId] = useState('');
   const [mappingVersionId, setMappingVersionId] = useState('');
@@ -228,6 +235,49 @@ export function AdminSyllabusPage() {
     onError: (err) => {
       setFeedback(null);
       setErrorMsg(err instanceof ApiClientError ? err.message : 'Failed to update domain mapping.');
+    },
+  });
+
+  const resourcesQuery = useQuery({
+    queryKey: ['admin', 'resources', selectedTopicId],
+    queryFn: () => adminSyllabusApi.listResources(selectedTopicId),
+    enabled: Boolean(selectedTopicId),
+    retry: false,
+  });
+
+  const createResourceMutation = useMutation({
+    mutationFn: () =>
+      adminSyllabusApi.createResource({
+        topicId: selectedTopicId,
+        title: resTitle,
+        resourceType: resType,
+        url: resUrl,
+        difficulty: resDifficulty,
+        displayOrder: Number(resOrder) || 1,
+      }),
+    onSuccess: async (created) => {
+      setErrorMsg(null);
+      setFeedback(`Added learning resource "${created.title}".`);
+      setResTitle('');
+      setResUrl('');
+      await invalidateAll();
+    },
+    onError: (err) => {
+      setFeedback(null);
+      setErrorMsg(err instanceof ApiClientError ? err.message : 'Failed to add learning resource.');
+    },
+  });
+
+  const deleteResourceMutation = useMutation({
+    mutationFn: (resourceId: string) => adminSyllabusApi.deleteResource(resourceId),
+    onSuccess: async () => {
+      setErrorMsg(null);
+      setFeedback('Removed learning resource.');
+      await invalidateAll();
+    },
+    onError: (err) => {
+      setFeedback(null);
+      setErrorMsg(err instanceof ApiClientError ? err.message : 'Failed to remove learning resource.');
     },
   });
 
@@ -714,6 +764,110 @@ export function AdminSyllabusPage() {
           </Button>
         </CardContent>
       </Card>
+
+      {/* Section 3: Learning Resources for Selected Topic */}
+      {selectedTopic && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">
+              Learning Resources — {selectedTopic.title}
+            </CardTitle>
+            <CardDescription>
+              Attach curated articles, videos, documentation, or practice links to this canonical topic.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="divide-y rounded-md border">
+              {(resourcesQuery.data ?? []).length === 0 ? (
+                <p className="p-3 text-xs text-muted-foreground">No learning resources attached yet.</p>
+              ) : (
+                (resourcesQuery.data ?? []).map((r) => (
+                  <div key={r.id} className="flex flex-wrap items-center justify-between gap-2 p-2.5 text-xs">
+                    <div>
+                      <p className="font-medium text-foreground">
+                        {r.displayOrder}. {r.title}
+                      </p>
+                      <p className="text-[11px] text-muted-foreground">
+                        {r.resourceType} · {r.difficulty} · {r.url}
+                      </p>
+                    </div>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="ghost"
+                      className="text-destructive hover:text-destructive"
+                      onClick={() => deleteResourceMutation.mutate(r.id)}
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </Button>
+                  </div>
+                ))
+              )}
+            </div>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                createResourceMutation.mutate();
+              }}
+              className="grid gap-3 border-t pt-3 sm:grid-cols-2 lg:grid-cols-5"
+            >
+              <Input
+                placeholder="Resource title"
+                aria-label="Resource title"
+                value={resTitle}
+                onChange={(e) => setResTitle(e.target.value)}
+                required
+              />
+              <Input
+                placeholder="https://..."
+                aria-label="Resource URL"
+                value={resUrl}
+                onChange={(e) => setResUrl(e.target.value)}
+                required
+              />
+              <Select
+                aria-label="Resource type"
+                value={resType}
+                onChange={(e) =>
+                  setResType(e.target.value as 'ARTICLE' | 'VIDEO' | 'DOCUMENTATION' | 'PRACTICE' | 'NOTES')
+                }
+              >
+                <option value="ARTICLE">Article</option>
+                <option value="VIDEO">Video</option>
+                <option value="DOCUMENTATION">Documentation</option>
+                <option value="PRACTICE">Practice</option>
+                <option value="NOTES">Notes</option>
+              </Select>
+              <Select
+                aria-label="Resource difficulty"
+                value={resDifficulty}
+                onChange={(e) =>
+                  setResDifficulty(e.target.value as 'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED')
+                }
+              >
+                <option value="BEGINNER">Beginner</option>
+                <option value="INTERMEDIATE">Intermediate</option>
+                <option value="ADVANCED">Advanced</option>
+              </Select>
+              <div className="flex gap-2">
+                <Input
+                  type="number"
+                  min="1"
+                  aria-label="Resource order"
+                  value={resOrder}
+                  onChange={(e) => setResOrder(e.target.value)}
+                  className="w-16"
+                />
+                <Button type="submit" size="sm" disabled={createResourceMutation.isPending}>
+                  <Plus className="h-3.5 w-3.5" />
+                  Add
+                </Button>
+              </div>
+            </form>
+          </CardContent>
+        </Card>
+      )}
     </div>
   );
 }

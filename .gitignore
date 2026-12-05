@@ -50,3 +50,4 @@ logs/
 uploads/
 data/
 pgdata/
+docker-compose.override.yml

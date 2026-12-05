@@ -2,8 +2,13 @@ import { useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   Archive,
+  Bell,
   BookOpen,
+  Briefcase,
   Compass,
+  Database,
+  FileText,
+  Flame,
   GitBranch,
   History,
   Layers,
@@ -13,10 +18,14 @@ import {
   Menu,
   Shield,
   ShieldCheck,
+  Sliders,
+  Sparkles,
   UserCog,
+  Users,
   X,
 } from 'lucide-react';
 import { useAuth } from '@/features/auth/AuthContext';
+import { NotificationBellPopover } from '@/features/notifications/NotificationBellPopover';
 import { ThemeToggle } from '@/components/shared/ThemeToggle';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -37,17 +46,25 @@ export function AppShell() {
     { to: '/app', label: 'Workspace', icon: LayoutDashboard, end: true },
     { to: '/app/domains', label: 'Career Domains', icon: Layers, end: false },
     { to: '/app/roadmap', label: 'My Roadmaps', icon: Map, end: false },
+    { to: '/app/productivity', label: 'Productivity & Streaks', icon: Flame, end: false },
+    { to: '/app/ai', label: 'AI Career Coach', icon: Sparkles, end: false },
+    { to: '/app/resumes', label: 'Resume & JD Match', icon: FileText, end: false },
+    { to: '/app/applications', label: 'Job Tracker', icon: Briefcase, end: false },
+    { to: '/app/notifications', label: 'Notifications', icon: Bell, end: false },
     { to: '/app/vault', label: 'Completed Vault', icon: Archive, end: false },
     { to: '/app/profile', label: 'Profile & Security', icon: UserCog, end: false },
   ];
 
   const adminNavItems = isAdmin
     ? [
-        { to: '/admin', label: 'Admin Guard', icon: ShieldCheck, end: true },
+        { to: '/admin', label: 'Overview & Analytics', icon: ShieldCheck, end: true },
+        { to: '/admin/students', label: 'Students', icon: Users, end: false },
         { to: '/admin/domains', label: 'Domains', icon: Shield, end: false },
         { to: '/admin/syllabus', label: 'Syllabus Builder', icon: BookOpen, end: false },
         { to: '/admin/prerequisites', label: 'Prerequisites', icon: GitBranch, end: false },
         { to: '/admin/versions', label: 'Syllabus Versions', icon: Layers, end: false },
+        { to: '/admin/knowledge', label: 'Knowledge Base (RAG)', icon: Database, end: false },
+        { to: '/admin/ai-configs', label: 'AI Configs', icon: Sliders, end: false },
         { to: '/admin/audit-logs', label: 'Audit Logs', icon: History, end: false },
       ]
     : [];
@@ -237,6 +254,7 @@ export function AppShell() {
             </Badge>
           </div>
           <div className="flex items-center gap-2">
+            {!isAdmin && <NotificationBellPopover />}
             <ThemeToggle />
           </div>
         </header>

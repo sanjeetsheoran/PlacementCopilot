@@ -177,6 +177,22 @@ export const adminSyllabusApi = {
       method: 'DELETE',
     }),
 
+  updateResource: (
+    resourceId: string,
+    body: {
+      title: string;
+      resourceType: 'ARTICLE' | 'VIDEO' | 'DOCUMENTATION' | 'PRACTICE' | 'NOTES';
+      url: string;
+      difficulty: 'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED';
+      displayOrder: number;
+      active: boolean;
+    }
+  ) =>
+    apiRequest<AdminLearningResourceDto>(`/admin/resources/${resourceId}`, {
+      method: 'PUT',
+      body,
+    }),
+
   // Syllabus Versions & Validation
   listSyllabusVersions: () => apiRequest<SyllabusVersionDto[]>('/admin/syllabus-versions'),
 
@@ -205,6 +221,16 @@ export const adminSyllabusApi = {
     }),
 
   // Audit Logs
-  listAuditLogs: (page = 0, size = 20) =>
-    apiRequest<PageResponse<AuditLogDto>>(`/admin/audit-logs?page=${page}&size=${size}`),
+  listAuditLogs: (
+    page = 0,
+    size = 20,
+    filters?: { action?: string; entityType?: string }
+  ) => {
+    const query = new URLSearchParams();
+    query.set('page', String(page));
+    query.set('size', String(size));
+    if (filters?.action?.trim()) query.set('action', filters.action.trim());
+    if (filters?.entityType?.trim()) query.set('entityType', filters.entityType.trim());
+    return apiRequest<PageResponse<AuditLogDto>>(`/admin/audit-logs?${query.toString()}`);
+  },
 };

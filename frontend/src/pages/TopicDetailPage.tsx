@@ -4,12 +4,12 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   ArrowLeft,
   CheckCircle2,
-  ExternalLink,
   Flame,
   Lock,
   Save,
 } from 'lucide-react';
 import { roadmapApi } from '@/features/roadmap/roadmapApi';
+import { TopicResourcesAndBlueprint } from '@/features/roadmap/TopicResourcesAndBlueprint';
 import { ApiClientError } from '@/lib/apiClient';
 import { ErrorState, LoadingState } from '@/components/shared/AsyncBoundary';
 import { ProgressBar } from '@/components/shared/ProgressBar';
@@ -292,32 +292,17 @@ export function TopicDetailPage() {
       <div className="grid gap-6 md:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Curated Learning Resources</CardTitle>
+            <CardTitle className="text-base">Resources & AI Study Blueprint</CardTitle>
+            <CardDescription>
+              Curated references grouped by medium plus an AI + RAG topic study plan.
+            </CardDescription>
           </CardHeader>
           <CardContent>
-            {topic.resources.length === 0 ? (
-              <p className="text-sm text-muted-foreground">No curated links attached to this topic yet.</p>
-            ) : (
-              <div className="space-y-2">
-                {topic.resources.map((res) => (
-                  <a
-                    key={res.id}
-                    href={res.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center justify-between rounded-md border p-3 text-sm hover:border-primary hover:text-primary"
-                  >
-                    <div>
-                      <p className="font-medium">{res.title}</p>
-                      <p className="text-xs text-muted-foreground">
-                        {res.resourceType} · {res.difficulty}
-                      </p>
-                    </div>
-                    <ExternalLink className="h-4 w-4 shrink-0" />
-                  </a>
-                ))}
-              </div>
-            )}
+            <TopicResourcesAndBlueprint
+              topicId={topic.topicId}
+              domainId={topic.enrolledDomainsContainingTopic[0]?.domainId}
+              resources={topic.resources}
+            />
           </CardContent>
         </Card>
 

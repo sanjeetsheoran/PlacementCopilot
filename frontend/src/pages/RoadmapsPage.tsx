@@ -7,7 +7,6 @@ import {
   ChevronDown,
   ChevronRight,
   Compass,
-  ExternalLink,
   Flame,
   Lock,
   PlusCircle,
@@ -15,6 +14,7 @@ import {
 } from 'lucide-react';
 import { domainsApi } from '@/features/domains/domainsApi';
 import { roadmapApi, type RoadmapFilterStatus } from '@/features/roadmap/roadmapApi';
+import { TopicResourcesAndBlueprint } from '@/features/roadmap/TopicResourcesAndBlueprint';
 import { ApiClientError } from '@/lib/apiClient';
 import { EmptyState, ErrorState, LoadingState } from '@/components/shared/AsyncBoundary';
 import { ProgressBar } from '@/components/shared/ProgressBar';
@@ -375,6 +375,7 @@ export function RoadmapsPage() {
               {queueQuery.data.queueItems.map((item) => (
                 <RoadmapStepperCard
                   key={item.topicId}
+                  domainId={queueQuery.data.domain.id}
                   item={item}
                   expanded={expandedTopics.has(item.topicId)}
                   onToggleExpand={() => toggleExpand(item.topicId)}
@@ -396,6 +397,7 @@ export function RoadmapsPage() {
 }
 
 function RoadmapStepperCard({
+  domainId,
   item,
   expanded,
   onToggleExpand,
@@ -403,6 +405,7 @@ function RoadmapStepperCard({
   onToggleTopic,
   busy,
 }: {
+  domainId: string;
   item: RoadmapQueueItemDto;
   expanded: boolean;
   onToggleExpand: () => void;
@@ -578,27 +581,12 @@ function RoadmapStepperCard({
               </div>
             </div>
 
-            {item.resources.length > 0 && (
-              <div className="space-y-1.5">
-                <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  Learning Resources
-                </span>
-                <div className="flex flex-wrap gap-2">
-                  {item.resources.map((res) => (
-                    <a
-                      key={res.id}
-                      href={res.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-md border bg-background px-2.5 py-1 text-xs hover:border-primary hover:text-primary"
-                    >
-                      <span>{res.title}</span>
-                      <ExternalLink className="h-3 w-3" />
-                    </a>
-                  ))}
-                </div>
-              </div>
-            )}
+            <TopicResourcesAndBlueprint
+              topicId={item.topicId}
+              domainId={domainId}
+              resources={item.resources}
+              compact
+            />
           </CardContent>
         )}
       </Card>

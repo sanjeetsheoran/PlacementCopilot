@@ -20,6 +20,10 @@ spring:
     enabled: true
     locations: classpath:db/migration
     baseline-on-migrate: false
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 12MB
   mail:
     host: ${SMTP_HOST:}
     port: ${SMTP_PORT:587}
@@ -44,6 +48,9 @@ management:
   endpoint:
     health:
       show-details: never
+  health:
+    mail:
+      enabled: ${MAIL_HEALTH_ENABLED:false}
 
 springdoc:
   api-docs:
@@ -76,3 +83,13 @@ app:
   tokens:
     email-verification-expiry-hours: 24
     password-reset-expiry-minutes: 30
+  ai:
+    gemini-api-key: ${GEMINI_API_KEY:}
+    base-url: ${GEMINI_API_BASE_URL:https://generativelanguage.googleapis.com}
+    connect-timeout-ms: ${GEMINI_CONNECT_TIMEOUT_MS:5000}
+    read-timeout-ms: ${GEMINI_READ_TIMEOUT_MS:30000}
+    burst-limit-per-minute: ${AI_BURST_LIMIT_PER_MINUTE:15}
+    max-retries: 2
+  storage:
+    root: ${FILE_STORAGE_ROOT:./data/resumes}
+    max-resume-bytes: 5242880

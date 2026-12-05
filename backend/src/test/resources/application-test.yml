@@ -20,3 +20,5 @@ app:
     provider: log
   admin-seed:
     enabled: false
+  storage:
+    root: ${java.io.tmpdir}/placementcopilot-test-resumes

@@ -11,4 +11,9 @@ public interface UserRoleRepository extends JpaRepository<UserRole, UUID> {
 
     @Query("SELECT ur.role.name FROM UserRole ur WHERE ur.user.id = :userId")
     List<String> findRoleNamesByUserId(@Param("userId") UUID userId);
+
+    @Query("SELECT DISTINCT ur.user.id FROM UserRole ur WHERE ur.role.name = :roleName")
+    List<UUID> findUserIdsByRoleName(@Param("roleName") String roleName);
+
+    boolean existsByUserIdAndRoleName(UUID userId, String roleName);
 }
