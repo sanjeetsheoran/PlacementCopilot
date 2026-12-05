@@ -52,8 +52,8 @@ export function AiEvaluationCard({ evaluation }: { evaluation: AiEvaluationDto }
         </div>
 
         <div className="grid gap-4 md:grid-cols-2">
-          <div className="space-y-1.5 rounded-md border border-emerald-500/20 bg-emerald-500/5 p-3">
-            <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">
+          <div className="space-y-1.5 rounded-xl border border-sky-400/25 bg-sky-500/10 p-3">
+            <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-sky-300">
               <CheckCircle2 className="h-3.5 w-3.5" />
               Strengths
             </p>

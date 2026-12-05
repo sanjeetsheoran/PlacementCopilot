@@ -423,7 +423,7 @@ function RoadmapStepperCard({
       <span
         className={cn(
           'absolute -left-6 top-5 flex h-5 w-5 items-center justify-center rounded-full border text-[11px] font-semibold',
-          isCompleted && 'border-emerald-500 bg-emerald-500 text-white',
+          isCompleted && 'border-[#38BDF8] bg-[#6366F1] text-white',
           isFocus && !isCompleted && 'border-primary bg-primary text-primary-foreground',
           isLocked && 'border-muted-foreground/40 bg-muted text-muted-foreground',
           !isCompleted && !isFocus && !isLocked && 'border-primary bg-background text-primary'
@@ -437,7 +437,7 @@ function RoadmapStepperCard({
         className={cn(
           'transition-colors',
           isFocus && 'border-primary ring-1 ring-primary/40',
-          isCompleted && 'border-emerald-500/30 bg-emerald-500/[0.03]',
+          isCompleted && 'border-sky-400/30 bg-sky-500/[0.04]',
           isLocked && 'opacity-75 bg-muted/40'
         )}
       >

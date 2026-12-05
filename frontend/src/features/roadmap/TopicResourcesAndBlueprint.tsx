@@ -51,7 +51,7 @@ function GroupIcon({ groupKey }: { groupKey: ResourceGroup['key'] }) {
     return <Video className="h-3.5 w-3.5 text-rose-500" />;
   }
   if (groupKey === 'practice') {
-    return <Code2 className="h-3.5 w-3.5 text-emerald-500" />;
+    return <Code2 className="h-3.5 w-3.5 text-amber-400" />;
   }
   return <FileText className="h-3.5 w-3.5 text-sky-500" />;
 }
@@ -310,8 +310,8 @@ export function TopicResourcesAndBlueprint({
             )}
 
             {activeRecord.practiceAndMiniProject && (
-              <div className="rounded-md border border-emerald-500/30 bg-emerald-500/[0.04] p-3">
-                <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+              <div className="rounded-xl border border-indigo-400/30 bg-indigo-500/10 p-3">
+                <p className="text-xs font-semibold text-indigo-300">
                   Hands-On Practice & Mini-Project
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
@@ -363,7 +363,7 @@ export function TopicResourcesAndBlueprint({
               My Revision Notes
             </label>
             {notesSavedNotice && (
-              <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+              <span className="inline-flex items-center gap-1 text-xs font-medium text-sky-300">
                 <Check className="h-3.5 w-3.5" />
                 Saved
               </span>

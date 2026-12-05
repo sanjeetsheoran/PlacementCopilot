@@ -2,13 +2,13 @@ import type { HTMLAttributes } from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
-const alertVariants = cva('rounded-md border px-4 py-3 text-sm', {
+const alertVariants = cva('rounded-2xl border px-4 py-3 text-sm backdrop-blur-md', {
   variants: {
     variant: {
-      default: 'border-border bg-muted/50 text-foreground',
-      destructive: 'border-destructive/40 bg-destructive/10 text-destructive',
-      success: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200',
-      warning: 'border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-200',
+      default: 'border-white/10 bg-[#0F1422]/85 text-[#F8FAFC]',
+      destructive: 'border-rose-400/35 bg-rose-500/15 text-rose-200',
+      success: 'border-sky-400/35 bg-sky-500/15 text-sky-100',
+      warning: 'border-amber-400/35 bg-amber-500/15 text-amber-100',
     },
   },
   defaultVariants: {

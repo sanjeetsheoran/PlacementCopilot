@@ -135,7 +135,7 @@ export function JdMatcherView({
           <div className="grid gap-4 md:grid-cols-2">
             <Card>
               <CardHeader className="pb-2">
-                <CardTitle className="flex items-center gap-1.5 text-sm text-emerald-700 dark:text-emerald-400">
+                <CardTitle className="flex items-center gap-1.5 text-sm text-sky-300">
                   <CheckCircle2 className="h-4 w-4" />
                   Matched Skills
                 </CardTitle>

@@ -109,17 +109,17 @@ export function WorkspaceHomePage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#211917] dark:text-white">
+          <h1 className="text-2xl font-bold tracking-tight text-[#F8FAFC]">
             Welcome, {user?.fullName}
           </h1>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-[#94A3B8]">
             Domain Selection, Canonical Syllabus &amp; Smart Roadmap Workspace
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Button
             asChild
-            className="rounded-full bg-[#2a201d] px-4 py-2 text-sm text-white shadow-sm hover:bg-[#3d2e2a] dark:bg-[#802339] dark:hover:bg-[#962943]"
+            className="rounded-full bg-[#6366F1] px-4 py-2 text-sm text-white shadow-md shadow-indigo-500/25 hover:bg-[#818CF8]"
           >
             <Link to="/app/roadmap">
               <Map className="h-4 w-4" />
@@ -138,42 +138,42 @@ export function WorkspaceHomePage() {
       <div className="grid gap-4 md:grid-cols-3">
         <Card className="transition-transform duration-200 hover:-translate-y-0.5">
           <CardHeader className="pb-2">
-            <CardDescription>Account Status</CardDescription>
-            <CardTitle className="flex items-center gap-2 text-base">
-              <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+            <CardDescription className="text-[#94A3B8]">Account Status</CardDescription>
+            <CardTitle className="flex items-center gap-2 text-base text-[#F8FAFC]">
+              <CheckCircle2 className="h-4 w-4 text-[#38BDF8]" />
               {user?.active ? 'Active' : 'Inactive'}
             </CardTitle>
           </CardHeader>
-          <CardContent className="text-xs text-muted-foreground">
+          <CardContent className="text-xs text-[#94A3B8]">
             Roles: {user?.roles.join(', ')}
           </CardContent>
         </Card>
 
         <Card className="transition-transform duration-200 hover:-translate-y-0.5">
           <CardHeader className="pb-2">
-            <CardDescription>Email Verification</CardDescription>
-            <CardTitle className="flex items-center gap-2 text-base">
+            <CardDescription className="text-[#94A3B8]">Email Verification</CardDescription>
+            <CardTitle className="flex items-center gap-2 text-base text-[#F8FAFC]">
               {user?.emailVerified ? (
                 <>
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                  <CheckCircle2 className="h-4 w-4 text-[#38BDF8]" />
                   Verified
                 </>
               ) : (
                 <>
-                  <MailWarning className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+                  <MailWarning className="h-4 w-4 text-[#F59E0B]" />
                   Pending Verification
                 </>
               )}
             </CardTitle>
           </CardHeader>
-          <CardContent className="text-xs text-muted-foreground">{user?.email}</CardContent>
+          <CardContent className="text-xs text-[#94A3B8]">{user?.email}</CardContent>
         </Card>
 
         <Card className="transition-transform duration-200 hover:-translate-y-0.5">
           <CardHeader className="pb-2">
-            <CardDescription>Daily Study Target</CardDescription>
-            <CardTitle className="flex items-center gap-2 text-base">
-              <Clock className="h-4 w-4 text-[#7f2238] dark:text-rose-300" />
+            <CardDescription className="text-[#94A3B8]">Daily Study Target</CardDescription>
+            <CardTitle className="flex items-center gap-2 text-base text-[#F8FAFC]">
+              <Clock className="h-4 w-4 text-indigo-300" />
               {isAdmin
                 ? 'Admin Account'
                 : profileQuery.isLoading
@@ -181,7 +181,7 @@ export function WorkspaceHomePage() {
                   : `${profileQuery.data?.dailyStudyMinutesTarget ?? 120} min / day`}
             </CardTitle>
           </CardHeader>
-          <CardContent className="text-xs text-muted-foreground">
+          <CardContent className="text-xs text-[#94A3B8]">
             {isAdmin
               ? 'Administrator role active'
               : profileQuery.data?.timezone || 'Configured in Profile'}
@@ -191,106 +191,107 @@ export function WorkspaceHomePage() {
 
       {!isAdmin && overview && (
         <div className="space-y-4">
-          {/* V63 4-Column KPI Row: 1 Featured Crimson-Burgundy Card + 3 Light Frosted Glass Cards */}
+          {/* Midnight Indigo-Gold 4-Column KPI Row */}
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            <Card className="border-white/20 bg-gradient-to-br from-[#6e1e30] via-[#802339] to-[#49121f] p-5 text-white shadow-lg transition-transform duration-200 hover:-translate-y-1 dark:from-[#6e1e30] dark:via-[#802339] dark:to-[#49121f]">
+            {/* Featured Indigo-to-Violet Placement Readiness Card + Champagne Gold Badge */}
+            <Card className="border-indigo-300/30 bg-gradient-to-br from-[#4F46E5] via-[#6366F1] to-[#3B82F6] p-5 text-white shadow-lg shadow-indigo-500/25 transition-transform duration-200 hover:-translate-y-1 hover:border-indigo-200/60">
               <div className="flex items-center justify-between">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white">
                   <Sparkles className="h-4 w-4" />
                 </span>
-                <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-[#6e1e30]">
+                <span className="rounded-full bg-[#F59E0B] px-2.5 py-0.5 text-xs font-semibold text-[#07090F] shadow-sm">
                   {overview.readiness.tracks.length} track(s)
                 </span>
               </div>
               <div className="mt-4 space-y-2">
-                <p className="text-xs font-medium text-white/75">Overall Readiness</p>
+                <p className="text-xs font-medium text-indigo-100/85">Overall Readiness</p>
                 <p className="font-mono text-2xl font-bold tracking-tight text-white">
                   {overview.readiness.overallReadinessPercent.toFixed(1)}%
                 </p>
                 <ProgressBar
                   value={overview.readiness.overallReadinessPercent}
                   label="Overall readiness"
-                  className="bg-white/20"
-                  indicatorClassName="bg-white"
+                  className="bg-white/25"
+                  indicatorClassName="bg-[#F59E0B]"
                 />
-                <p className="text-[11px] text-white/75">
+                <p className="text-[11px] text-indigo-100/80">
                   {overview.readiness.tracks.length} enrolled domain(s)
                 </p>
               </div>
             </Card>
 
-            <Card className="border-white/70 bg-white/75 p-5 shadow-sm backdrop-blur-md transition-transform duration-200 hover:-translate-y-1 dark:border-white/10 dark:bg-[#231b18]/80">
+            <Card className="p-5 transition-transform duration-200 hover:-translate-y-1">
               <div className="flex items-center justify-between">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-amber-500/15 text-[#F59E0B]">
                   <Flame className="h-4 w-4" />
                 </span>
                 <span
                   className={cn(
-                    'rounded-full px-2.5 py-0.5 text-xs font-semibold',
+                    'rounded-full border px-2.5 py-0.5 text-xs font-semibold',
                     overview.studiedToday
-                      ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                      : 'bg-rose-500/15 text-rose-700 dark:text-rose-300'
+                      ? 'border-sky-400/30 bg-sky-500/15 text-sky-300'
+                      : 'border-amber-400/30 bg-amber-500/15 text-amber-300'
                   )}
                 >
                   {overview.studiedToday ? 'Active' : 'Pending'}
                 </span>
               </div>
               <div className="mt-4 space-y-1">
-                <p className="text-xs font-medium text-muted-foreground">Study Streak &amp; Today</p>
-                <p className="font-mono text-2xl font-bold tracking-tight text-[#211917] dark:text-white">
+                <p className="text-xs font-medium text-[#94A3B8]">Study Streak &amp; Today</p>
+                <p className="font-mono text-2xl font-bold tracking-tight text-[#F8FAFC]">
                   {overview.currentStreak}d
                 </p>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-xs text-[#94A3B8]">
                   Today: {overview.todayMinutes} min · Longest: {overview.longestStreak}d
                 </p>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-xs text-[#94A3B8]">
                   Core goals: {overview.todayCoreGoalsCompleted}/{overview.todayCoreGoalsTotal}
                 </p>
               </div>
             </Card>
 
-            <Card className="border-white/70 bg-white/75 p-5 shadow-sm backdrop-blur-md transition-transform duration-200 hover:-translate-y-1 dark:border-white/10 dark:bg-[#231b18]/80">
+            <Card className="p-5 transition-transform duration-200 hover:-translate-y-1">
               <div className="flex items-center justify-between">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#7f2238]/10 text-[#7f2238] dark:bg-rose-500/20 dark:text-rose-300">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-indigo-500/15 text-indigo-300">
                   <Activity className="h-4 w-4" />
                 </span>
-                <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+                <span className="rounded-full border border-sky-400/30 bg-sky-500/15 px-2.5 py-0.5 text-xs font-semibold text-sky-300">
                   {overview.weeklyActiveDays}/7 days
                 </span>
               </div>
               <div className="mt-4 space-y-1">
-                <p className="text-xs font-medium text-muted-foreground">7-Day Study Velocity</p>
-                <p className="font-mono text-2xl font-bold tracking-tight text-[#211917] dark:text-white">
+                <p className="text-xs font-medium text-[#94A3B8]">7-Day Study Velocity</p>
+                <p className="font-mono text-2xl font-bold tracking-tight text-[#F8FAFC]">
                   {overview.weeklyStudyMinutes} min
                 </p>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-xs text-[#94A3B8]">
                   Daily avg: {overview.weeklyDailyAverageMinutes.toFixed(0)} min/day
                 </p>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-xs text-[#94A3B8]">
                   Active study days: {overview.weeklyActiveDays} / 7
                 </p>
               </div>
             </Card>
 
-            <Card className="border-white/70 bg-white/75 p-5 shadow-sm backdrop-blur-md transition-transform duration-200 hover:-translate-y-1 dark:border-white/10 dark:bg-[#231b18]/80">
+            <Card className="p-5 transition-transform duration-200 hover:-translate-y-1">
               <div className="flex items-center justify-between">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#7f2238]/10 text-[#7f2238] dark:bg-rose-500/20 dark:text-rose-300">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-sky-500/15 text-[#38BDF8]">
                   <Briefcase className="h-4 w-4" />
                 </span>
-                <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+                <span className="rounded-full border border-amber-400/30 bg-amber-500/15 px-2.5 py-0.5 text-xs font-semibold text-amber-300">
                   {overview.latestAtsScore !== null ? `ATS ${overview.latestAtsScore}%` : 'Pipeline'}
                 </span>
               </div>
               <div className="mt-4 space-y-1">
-                <p className="text-xs font-medium text-muted-foreground">Prep &amp; Pipeline Signals</p>
-                <p className="font-mono text-2xl font-bold tracking-tight text-[#211917] dark:text-white">
+                <p className="text-xs font-medium text-[#94A3B8]">Prep &amp; Pipeline Signals</p>
+                <p className="font-mono text-2xl font-bold tracking-tight text-[#F8FAFC]">
                   {overview.totalApplications} apps
                 </p>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-xs text-[#94A3B8]">
                   Latest ATS:{' '}
                   {overview.latestAtsScore !== null ? `${overview.latestAtsScore}/100` : 'No scan yet'}
                 </p>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-xs text-[#94A3B8]">
                   AI Mock Avg:{' '}
                   {overview.averageEvaluationScore !== null
                     ? `${overview.averageEvaluationScore.toFixed(1)}/100`
@@ -302,15 +303,15 @@ export function WorkspaceHomePage() {
           </div>
 
           <div className="grid gap-4 lg:grid-cols-2">
-            <Card className="rounded-3xl border-white/70 bg-white/80 p-6 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-[#231b18]/80">
+            <Card className="rounded-3xl p-6">
               <CardHeader className="p-0 pb-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <CardTitle className="flex items-center gap-2 text-base">
-                      <Briefcase className="h-4 w-4 text-[#7f2238] dark:text-rose-300" />
+                    <CardTitle className="flex items-center gap-2 text-base text-[#F8FAFC]">
+                      <Briefcase className="h-4 w-4 text-indigo-300" />
                       Application Pipeline Funnel
                     </CardTitle>
-                    <CardDescription className="text-xs">
+                    <CardDescription className="text-xs text-[#94A3B8]">
                       Live stage breakdown from PostgreSQL job_applications
                     </CardDescription>
                   </div>
@@ -326,12 +327,12 @@ export function WorkspaceHomePage() {
                 {APPLICATION_STAGES.map((stage) => (
                   <div
                     key={stage}
-                    className="rounded-xl border border-black/5 bg-[#f4eee8]/70 px-3 py-2.5 dark:border-white/10 dark:bg-white/5"
+                    className="rounded-xl border border-white/10 bg-[#0B0F1A]/75 px-3 py-2.5 transition-colors hover:border-indigo-400/35"
                   >
-                    <p className="text-[11px] font-medium text-muted-foreground">
+                    <p className="text-[11px] font-medium text-[#94A3B8]">
                       {APPLICATION_STAGE_LABELS[stage]}
                     </p>
-                    <p className="mt-0.5 font-mono text-lg font-bold text-[#211917] dark:text-white">
+                    <p className="mt-0.5 font-mono text-lg font-bold text-[#F8FAFC]">
                       {overview.applicationFunnel[stage] ?? 0}
                     </p>
                   </div>
@@ -339,15 +340,15 @@ export function WorkspaceHomePage() {
               </CardContent>
             </Card>
 
-            <Card className="rounded-3xl border-white/70 bg-white/80 p-6 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-[#231b18]/80">
+            <Card className="rounded-3xl p-6">
               <CardHeader className="p-0 pb-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <CardTitle className="flex items-center gap-2 text-base">
-                      <TrendingUp className="h-4 w-4 text-[#7f2238] dark:text-rose-300" />
+                    <CardTitle className="flex items-center gap-2 text-base text-[#F8FAFC]">
+                      <TrendingUp className="h-4 w-4 text-[#38BDF8]" />
                       30-Day Activity Trend
                     </CardTitle>
-                    <CardDescription className="text-xs">
+                    <CardDescription className="text-xs text-[#94A3B8]">
                       {trendQuery.data
                         ? `${totalTrendMinutes} min studied · ${totalTrendGoals} goals · ${totalTrendApps} apps`
                         : 'Loading 30-day history...'}
@@ -362,8 +363,8 @@ export function WorkspaceHomePage() {
                         className={cn(
                           'rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors',
                           trendWindow === days
-                            ? 'bg-[#231b18] text-white'
-                            : 'bg-black/5 text-[#5c4f4b] hover:bg-black/10 dark:bg-white/10 dark:text-white/70'
+                            ? 'bg-[#6366F1] text-white shadow-sm shadow-indigo-500/30'
+                            : 'bg-white/[0.06] text-[#94A3B8] hover:bg-white/10 hover:text-[#F8FAFC]'
                         )}
                       >
                         {days}D
@@ -382,7 +383,7 @@ export function WorkspaceHomePage() {
                 {visibleTrendPoints.length > 0 ? (
                   <div className="space-y-2">
                     <div
-                      className="relative rounded-2xl border border-black/5 bg-[#f4eee8]/50 p-3 dark:border-white/10 dark:bg-black/20"
+                      className="relative rounded-2xl border border-white/10 bg-[#0B0F1A]/80 p-3"
                       aria-label="30-day study minutes trend chart"
                     >
                       <svg
@@ -391,10 +392,14 @@ export function WorkspaceHomePage() {
                         preserveAspectRatio="none"
                       >
                         <defs>
-                          <linearGradient id="v63TrendFill" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor="#802339" stopOpacity="0.32" />
-                            <stop offset="65%" stopColor="#d97757" stopOpacity="0.14" />
-                            <stop offset="100%" stopColor="#802339" stopOpacity="0.0" />
+                          <linearGradient id="obsidianTrendFill" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stopColor="#6366F1" stopOpacity="0.38" />
+                            <stop offset="60%" stopColor="#38BDF8" stopOpacity="0.16" />
+                            <stop offset="100%" stopColor="#6366F1" stopOpacity="0.0" />
+                          </linearGradient>
+                          <linearGradient id="obsidianTrendLine" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stopColor="#6366F1" />
+                            <stop offset="100%" stopColor="#38BDF8" />
                           </linearGradient>
                         </defs>
                         {[32, 68, 104].map((yPos) => (
@@ -404,19 +409,19 @@ export function WorkspaceHomePage() {
                             y1={yPos}
                             x2="600"
                             y2={yPos}
-                            stroke="currentColor"
-                            strokeOpacity="0.08"
+                            stroke="#94A3B8"
+                            strokeOpacity="0.14"
                             strokeDasharray="4 4"
                           />
                         ))}
                         {chartGeometry.areaPath && (
-                          <path d={chartGeometry.areaPath} fill="url(#v63TrendFill)" />
+                          <path d={chartGeometry.areaPath} fill="url(#obsidianTrendFill)" />
                         )}
                         {chartGeometry.linePath && (
                           <path
                             d={chartGeometry.linePath}
                             fill="none"
-                            stroke="#802339"
+                            stroke="url(#obsidianTrendLine)"
                             strokeWidth="2.5"
                             strokeLinecap="round"
                           />
@@ -429,9 +434,9 @@ export function WorkspaceHomePage() {
                               key={dataPt.date}
                               cx={pt.x}
                               cy={pt.y}
-                              r="3"
-                              fill="#802339"
-                              stroke="#ffffff"
+                              r="3.2"
+                              fill="#38BDF8"
+                              stroke="#07090F"
                               strokeWidth="1.5"
                             >
                               <title>{`${dataPt.date}: ${dataPt.studyMinutes}m, ${dataPt.goalsCompleted} goals, ${dataPt.applicationsCreated} apps`}</title>
@@ -440,13 +445,13 @@ export function WorkspaceHomePage() {
                         })}
                       </svg>
                     </div>
-                    <div className="flex justify-between text-[10px] text-muted-foreground">
+                    <div className="flex justify-between text-[10px] text-[#94A3B8]">
                       <span>{visibleTrendPoints[0]?.date}</span>
                       <span>{visibleTrendPoints[visibleTrendPoints.length - 1]?.date}</span>
                     </div>
                   </div>
                 ) : (
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-xs text-[#94A3B8]">
                     No activity trend points recorded yet.
                   </p>
                 )}
@@ -457,8 +462,8 @@ export function WorkspaceHomePage() {
           {overview.nextRecommendedTopics.length > 0 && (
             <Card>
               <CardHeader className="pb-2">
-                <CardTitle className="text-base">Next Recommended Topics</CardTitle>
-                <CardDescription className="text-xs">
+                <CardTitle className="text-base text-[#F8FAFC]">Next Recommended Topics</CardTitle>
+                <CardDescription className="text-xs text-[#94A3B8]">
                   Unlocked topics prioritized by your roadmap prerequisite graph
                 </CardDescription>
               </CardHeader>
@@ -467,13 +472,13 @@ export function WorkspaceHomePage() {
                   <Link
                     key={topic.topicId}
                     to={`/app/roadmap/topics/${topic.topicId}`}
-                    className="rounded-xl border border-black/5 bg-[#f4eee8]/70 p-3.5 transition-all hover:border-[#7f2238]/30 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10"
+                    className="rounded-xl border border-white/10 bg-[#0B0F1A]/75 p-3.5 transition-all hover:border-indigo-400/40 hover:bg-white/[0.06]"
                   >
-                    <p className="text-xs font-semibold text-[#7f2238] dark:text-rose-300">
+                    <p className="text-xs font-semibold text-indigo-300">
                       {topic.primaryDomainName}
                     </p>
-                    <p className="mt-0.5 text-sm font-semibold">{topic.title}</p>
-                    <p className="mt-1 text-[11px] text-muted-foreground">
+                    <p className="mt-0.5 text-sm font-semibold text-[#F8FAFC]">{topic.title}</p>
+                    <p className="mt-1 text-[11px] text-[#94A3B8]">
                       {topic.difficulty} · ~{topic.estimatedHours}h
                     </p>
                   </Link>
@@ -488,11 +493,11 @@ export function WorkspaceHomePage() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <Card className="transition-transform duration-200 hover:-translate-y-0.5">
             <CardHeader className="pb-2">
-              <CardTitle className="flex items-center gap-2 text-base">
-                <FileText className="h-4 w-4 text-[#7f2238] dark:text-rose-300" />
+              <CardTitle className="flex items-center gap-2 text-base text-[#F8FAFC]">
+                <FileText className="h-4 w-4 text-indigo-300" />
                 Resume &amp; JD Match
               </CardTitle>
-              <CardDescription className="text-xs">
+              <CardDescription className="text-xs text-[#94A3B8]">
                 Upload PDF/DOCX resumes, run ATS review, and map JD skill gaps.
               </CardDescription>
             </CardHeader>
@@ -505,11 +510,11 @@ export function WorkspaceHomePage() {
 
           <Card className="transition-transform duration-200 hover:-translate-y-0.5">
             <CardHeader className="pb-2">
-              <CardTitle className="flex items-center gap-2 text-base">
-                <Sparkles className="h-4 w-4 text-[#7f2238] dark:text-rose-300" />
+              <CardTitle className="flex items-center gap-2 text-base text-[#F8FAFC]">
+                <Sparkles className="h-4 w-4 text-[#38BDF8]" />
                 AI Coach &amp; Mock
               </CardTitle>
-              <CardDescription className="text-xs">
+              <CardDescription className="text-xs text-[#94A3B8]">
                 Study Assistant, Mock Interview, Practice Drills &amp; Mentor.
               </CardDescription>
             </CardHeader>
@@ -522,11 +527,11 @@ export function WorkspaceHomePage() {
 
           <Card className="transition-transform duration-200 hover:-translate-y-0.5">
             <CardHeader className="pb-2">
-              <CardTitle className="flex items-center gap-2 text-base">
-                <Layers className="h-4 w-4 text-[#7f2238] dark:text-rose-300" />
+              <CardTitle className="flex items-center gap-2 text-base text-[#F8FAFC]">
+                <Layers className="h-4 w-4 text-indigo-300" />
                 Career Domains
               </CardTitle>
-              <CardDescription className="text-xs">
+              <CardDescription className="text-xs text-[#94A3B8]">
                 Enroll in one or multiple tracks alongside Common Foundation.
               </CardDescription>
             </CardHeader>
@@ -539,11 +544,11 @@ export function WorkspaceHomePage() {
 
           <Card className="transition-transform duration-200 hover:-translate-y-0.5">
             <CardHeader className="pb-2">
-              <CardTitle className="flex items-center gap-2 text-base">
-                <Map className="h-4 w-4 text-[#7f2238] dark:text-rose-300" />
+              <CardTitle className="flex items-center gap-2 text-base text-[#F8FAFC]">
+                <Map className="h-4 w-4 text-indigo-300" />
                 Smart Roadmaps
               </CardTitle>
-              <CardDescription className="text-xs">
+              <CardDescription className="text-xs text-[#94A3B8]">
                 Follow prerequisite-unlocked topics and level-2 subtopic checklists.
               </CardDescription>
             </CardHeader>
@@ -556,11 +561,11 @@ export function WorkspaceHomePage() {
 
           <Card className="transition-transform duration-200 hover:-translate-y-0.5">
             <CardHeader className="pb-2">
-              <CardTitle className="flex items-center gap-2 text-base">
-                <Flame className="h-4 w-4 text-[#7f2238] dark:text-rose-300" />
+              <CardTitle className="flex items-center gap-2 text-base text-[#F8FAFC]">
+                <Flame className="h-4 w-4 text-[#F59E0B]" />
                 Daily Productivity
               </CardTitle>
-              <CardDescription className="text-xs">
+              <CardDescription className="text-xs text-[#94A3B8]">
                 3 core daily goals, live timer, and 90-day streak heatmap.
               </CardDescription>
             </CardHeader>
@@ -573,11 +578,11 @@ export function WorkspaceHomePage() {
 
           <Card className="transition-transform duration-200 hover:-translate-y-0.5">
             <CardHeader className="pb-2">
-              <CardTitle className="flex items-center gap-2 text-base">
-                <Briefcase className="h-4 w-4 text-[#7f2238] dark:text-rose-300" />
+              <CardTitle className="flex items-center gap-2 text-base text-[#F8FAFC]">
+                <Briefcase className="h-4 w-4 text-[#38BDF8]" />
                 Job Application Tracker
               </CardTitle>
-              <CardDescription className="text-xs">
+              <CardDescription className="text-xs text-[#94A3B8]">
                 Manage your 6-stage Kanban pipeline and immutable application timeline.
               </CardDescription>
             </CardHeader>
@@ -590,11 +595,11 @@ export function WorkspaceHomePage() {
 
           <Card className="transition-transform duration-200 hover:-translate-y-0.5">
             <CardHeader className="pb-2">
-              <CardTitle className="flex items-center gap-2 text-base">
-                <Bell className="h-4 w-4 text-[#7f2238] dark:text-rose-300" />
+              <CardTitle className="flex items-center gap-2 text-base text-[#F8FAFC]">
+                <Bell className="h-4 w-4 text-[#F59E0B]" />
                 Alerts &amp; Notifications
               </CardTitle>
-              <CardDescription className="text-xs">
+              <CardDescription className="text-xs text-[#94A3B8]">
                 Review streak alerts, interview milestones, and notification toggles.
               </CardDescription>
             </CardHeader>
@@ -607,11 +612,11 @@ export function WorkspaceHomePage() {
 
           <Card className="transition-transform duration-200 hover:-translate-y-0.5">
             <CardHeader className="pb-2">
-              <CardTitle className="flex items-center gap-2 text-base">
-                <Archive className="h-4 w-4 text-[#7f2238] dark:text-rose-300" />
+              <CardTitle className="flex items-center gap-2 text-base text-[#F8FAFC]">
+                <Archive className="h-4 w-4 text-indigo-300" />
                 Completed Vault
               </CardTitle>
-              <CardDescription className="text-xs">
+              <CardDescription className="text-xs text-[#94A3B8]">
                 Review finished canonical topics and edit your revision notes.
               </CardDescription>
             </CardHeader>
@@ -633,29 +638,29 @@ export function WorkspaceHomePage() {
       {!isAdmin && profileQuery.data && (
         <Card>
           <CardHeader>
-            <CardTitle>Student Profile Summary</CardTitle>
-            <CardDescription>
+            <CardTitle className="text-[#F8FAFC]">Student Profile Summary</CardTitle>
+            <CardDescription className="text-[#94A3B8]">
               Live profile data loaded from PostgreSQL via authenticated API.
             </CardDescription>
           </CardHeader>
           <CardContent className="grid gap-4 text-sm sm:grid-cols-2">
             <div>
-              <p className="text-xs text-muted-foreground">Target Role</p>
-              <p className="font-medium">{profileQuery.data.targetRole || 'Not set yet'}</p>
+              <p className="text-xs text-[#94A3B8]">Target Role</p>
+              <p className="font-medium text-[#F8FAFC]">{profileQuery.data.targetRole || 'Not set yet'}</p>
             </div>
             <div>
-              <p className="text-xs text-muted-foreground">Experience Level</p>
+              <p className="text-xs text-[#94A3B8]">Experience Level</p>
               <Badge variant="secondary" className="mt-0.5">
                 {profileQuery.data.experienceLevel}
               </Badge>
             </div>
             <div>
-              <p className="text-xs text-muted-foreground">College / Institution</p>
-              <p className="font-medium">{profileQuery.data.collegeName || 'Not set yet'}</p>
+              <p className="text-xs text-[#94A3B8]">College / Institution</p>
+              <p className="font-medium text-[#F8FAFC]">{profileQuery.data.collegeName || 'Not set yet'}</p>
             </div>
             <div>
-              <p className="text-xs text-muted-foreground">Degree &amp; Graduation</p>
-              <p className="font-medium">
+              <p className="text-xs text-[#94A3B8]">Degree &amp; Graduation</p>
+              <p className="font-medium text-[#F8FAFC]">
                 {profileQuery.data.degree || '—'}
                 {profileQuery.data.graduationYear ? ` · ${profileQuery.data.graduationYear}` : ''}
               </p>

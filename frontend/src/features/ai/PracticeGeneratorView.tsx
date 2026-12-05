@@ -171,7 +171,7 @@ export function PracticeGeneratorView({ topicOptions }: { topicOptions: TopicOpt
                             onClick={() => setSelectedOptions((prev) => ({ ...prev, [q.id]: opt }))}
                             className={cn(
                               'rounded-md border px-3 py-2 text-left text-xs transition-colors',
-                              isCorrect && 'border-emerald-500 bg-emerald-500/10 font-medium',
+                              isCorrect && 'border-sky-400 bg-sky-500/15 font-medium text-sky-200',
                               isWrongPick && 'border-destructive bg-destructive/10',
                               !showAnswer && isPicked && 'border-primary bg-primary/10 font-medium',
                               !isPicked && !isCorrect && 'hover:bg-muted'
@@ -216,8 +216,8 @@ export function PracticeGeneratorView({ topicOptions }: { topicOptions: TopicOpt
                   )}
 
                   {showAnswer && (
-                    <div className="space-y-1.5 rounded-md border border-emerald-500/20 bg-emerald-500/5 p-3 text-xs">
-                      <p className="flex items-center gap-1.5 font-semibold text-emerald-700 dark:text-emerald-400">
+                    <div className="space-y-1.5 rounded-xl border border-sky-400/30 bg-sky-500/10 p-3 text-xs">
+                      <p className="flex items-center gap-1.5 font-semibold text-sky-300">
                         <CheckCircle2 className="h-3.5 w-3.5" />
                         Answer: {q.correctAnswer}
                       </p>

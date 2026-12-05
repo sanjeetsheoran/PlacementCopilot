@@ -61,7 +61,7 @@ export function NotificationBellPopover() {
       </Button>
 
       {open && (
-        <div className="absolute right-0 z-50 mt-2 w-80 rounded-lg border bg-card p-3 shadow-lg">
+        <div className="absolute right-0 z-50 mt-2 w-80 rounded-2xl border border-white/15 bg-[#0F1422]/95 p-3 text-[#F8FAFC] shadow-2xl shadow-black/50 backdrop-blur-2xl">
           <div className="flex items-center justify-between border-b pb-2">
             <span className="text-xs font-semibold">Notifications</span>
             {unreadCount > 0 && (

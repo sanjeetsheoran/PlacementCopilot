@@ -333,10 +333,10 @@ export function MockInterviewView({
 
       {/* Interview Summary Scorecard on completion */}
       {lastTurn?.sessionCompleted && lastTurn.summaryReport && (
-        <Card className="border-emerald-500/30 bg-emerald-500/[0.03]" data-testid="interview-final-scorecard">
+        <Card className="border-indigo-400/35 bg-gradient-to-br from-indigo-500/15 via-[#0F1422]/90 to-sky-500/10" data-testid="interview-final-scorecard">
           <CardHeader className="pb-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <CardTitle className="flex items-center gap-2 text-base text-emerald-700 dark:text-emerald-400">
+              <CardTitle className="flex items-center gap-2 text-base text-sky-300">
                 <Award className="h-4 w-4" />
                 Final Interview Readiness Scorecard
               </CardTitle>

@@ -9,11 +9,11 @@ import { cn } from '@/lib/utils';
 import type { HeatmapDayDto } from '@/types/api';
 
 const INTENSITY_CLASSES: Record<number, string> = {
-  0: 'bg-muted',
-  1: 'bg-emerald-200 dark:bg-emerald-950/80',
-  2: 'bg-emerald-400 dark:bg-emerald-800',
-  3: 'bg-emerald-500 dark:bg-emerald-600',
-  4: 'bg-emerald-700 dark:bg-emerald-400',
+  0: 'bg-white/[0.06]',
+  1: 'bg-indigo-950/90',
+  2: 'bg-indigo-700/80',
+  3: 'bg-[#6366F1]',
+  4: 'bg-[#38BDF8]',
 };
 
 export function StreakHeatmapWidget() {
@@ -99,7 +99,7 @@ export function StreakHeatmapWidget() {
           <CardHeader className="pb-2">
             <CardDescription>Last 7 Days Total</CardDescription>
             <CardTitle className="flex items-center gap-2 font-mono text-2xl font-bold">
-              <TrendingUp className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+              <TrendingUp className="h-5 w-5 text-[#38BDF8]" />
               <span>{weekly.totalMinutes} min</span>
             </CardTitle>
           </CardHeader>

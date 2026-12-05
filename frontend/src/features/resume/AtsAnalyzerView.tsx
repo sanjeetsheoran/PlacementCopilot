@@ -126,7 +126,7 @@ export function AtsAnalyzerView({
           <div className="grid gap-4 md:grid-cols-2">
             <Card>
               <CardHeader className="pb-2">
-                <CardTitle className="flex items-center gap-1.5 text-sm text-emerald-700 dark:text-emerald-400">
+                <CardTitle className="flex items-center gap-1.5 text-sm text-sky-300">
                   <CheckCircle2 className="h-4 w-4" />
                   Key Strengths
                 </CardTitle>
@@ -204,7 +204,7 @@ export function AtsAnalyzerView({
                 {activeReport.bulletImprovements.map((b, idx) => (
                   <div key={idx} className="space-y-1 rounded border p-3">
                     <p className="text-muted-foreground line-through">{b.original}</p>
-                    <p className="font-medium text-emerald-700 dark:text-emerald-400">{b.improved}</p>
+                    <p className="font-medium text-sky-300">{b.improved}</p>
                     <p className="text-[11px] text-muted-foreground">Why: {b.reason}</p>
                   </div>
                 ))}
