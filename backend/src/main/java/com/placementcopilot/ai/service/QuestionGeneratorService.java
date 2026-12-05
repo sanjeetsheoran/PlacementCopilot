@@ -31,6 +31,7 @@ public class QuestionGeneratorService {
     private final PromptTemplateRegistry promptRegistry;
     private final AiExecutionService aiExecutionService;
     private final RagRetrievalService ragRetrievalService;
+    private final StudentAiContextService studentAiContextService;
     private final AiDtoMapper mapper;
     private final TransactionTemplate transactionTemplate;
 
@@ -41,6 +42,7 @@ public class QuestionGeneratorService {
             PromptTemplateRegistry promptRegistry,
             AiExecutionService aiExecutionService,
             RagRetrievalService ragRetrievalService,
+            StudentAiContextService studentAiContextService,
             AiDtoMapper mapper,
             TransactionTemplate transactionTemplate
     ) {
@@ -50,6 +52,7 @@ public class QuestionGeneratorService {
         this.promptRegistry = promptRegistry;
         this.aiExecutionService = aiExecutionService;
         this.ragRetrievalService = ragRetrievalService;
+        this.studentAiContextService = studentAiContextService;
         this.mapper = mapper;
         this.transactionTemplate = transactionTemplate;
     }
@@ -85,16 +88,21 @@ public class QuestionGeneratorService {
                 + "Difficulty: " + req.difficulty() + "\n"
                 + "Exact Count: " + req.count();
 
-        String queryText = topic.getTitle() + (subtopic != null ? " " + subtopic.getTitle() : "") + " " + req.questionType();
+        String baseQuery = topic.getTitle() + (subtopic != null ? " " + subtopic.getTitle() : "") + " " + req.questionType();
+        String queryText = studentAiContextService.buildEnrichedRagQuery(userId, req.topicId(), baseQuery);
         RagRetrievalService.RagRetrievalContext ragCtx = ragRetrievalService.retrieveForQuery(
                 userId,
                 queryText,
                 req.domainId(),
                 req.topicId()
         );
+        String studentContext = studentAiContextService.buildStudentContextBlock(userId, req.topicId(), false, false);
 
         StringBuilder promptBuilder = new StringBuilder();
         promptBuilder.append(promptRegistry.wrapUntrustedBlock("topic_context", topicContext.toString())).append("\n\n");
+        if (StringUtils.hasText(studentContext)) {
+            promptBuilder.append(promptRegistry.wrapUntrustedBlock("student_context", studentContext)).append("\n\n");
+        }
         if (ragCtx.hasSources()) {
             promptBuilder.append(promptRegistry.wrapUntrustedBlock("rag_sources", ragCtx.formattedSourcesBlock())).append("\n\n");
         }

@@ -373,5 +373,22 @@ class PhaseV12ProductAiDepthTest {
                 argThat(prompt -> prompt.contains("<previous_turns>") && prompt.contains("Earlier Q1")),
                 any()
         );
+
+        verify(geminiGatewayClient, atLeastOnce()).generateStructuredJson(
+                argThat(c -> "TOPIC_BLUEPRINT".equals(c.getFeatureKey())),
+                any(),
+                argThat(prompt -> prompt.contains("<student_context>")
+                        && prompt.contains("Remaining / Incomplete Priority")),
+                any()
+        );
+
+        verify(geminiGatewayClient, atLeastOnce()).generateStructuredJson(
+                argThat(c -> "MOCK_INTERVIEW".equals(c.getFeatureKey())),
+                any(),
+                argThat(prompt -> prompt.contains("<student_context>")
+                        && prompt.contains("Latest Resume Snapshot")
+                        && prompt.contains("alice_cv.pdf")),
+                any()
+        );
     }
 }

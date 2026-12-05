@@ -24,6 +24,7 @@ public class AnswerEvaluationService {
     private final DomainCatalogService domainCatalogService;
     private final PromptTemplateRegistry promptRegistry;
     private final AiExecutionService aiExecutionService;
+    private final StudentAiContextService studentAiContextService;
     private final AiDtoMapper mapper;
     private final TransactionTemplate transactionTemplate;
 
@@ -32,6 +33,7 @@ public class AnswerEvaluationService {
             DomainCatalogService domainCatalogService,
             PromptTemplateRegistry promptRegistry,
             AiExecutionService aiExecutionService,
+            StudentAiContextService studentAiContextService,
             AiDtoMapper mapper,
             TransactionTemplate transactionTemplate
     ) {
@@ -39,6 +41,7 @@ public class AnswerEvaluationService {
         this.domainCatalogService = domainCatalogService;
         this.promptRegistry = promptRegistry;
         this.aiExecutionService = aiExecutionService;
+        this.studentAiContextService = studentAiContextService;
         this.mapper = mapper;
         this.transactionTemplate = transactionTemplate;
     }
@@ -112,8 +115,18 @@ public class AnswerEvaluationService {
             }
         }
 
+        String studentContext = studentAiContextService.buildStudentContextBlock(
+                userId,
+                topic != null ? topic.getId() : null,
+                false,
+                false
+        );
+
         StringBuilder promptBuilder = new StringBuilder();
         promptBuilder.append(promptRegistry.wrapUntrustedBlock("evaluation_context", context.toString())).append("\n\n");
+        if (StringUtils.hasText(studentContext)) {
+            promptBuilder.append(promptRegistry.wrapUntrustedBlock("student_context", studentContext)).append("\n\n");
+        }
         if (StringUtils.hasText(previousTurnsContext)) {
             promptBuilder.append(promptRegistry.wrapUntrustedBlock("previous_turns", previousTurnsContext)).append("\n\n");
         }

@@ -9,6 +9,7 @@ import java.time.Duration;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,6 +26,16 @@ import org.springframework.web.client.RestClient;
 public class GeminiGatewayClient {
 
     private static final Logger log = LoggerFactory.getLogger(GeminiGatewayClient.class);
+    private static final Set<String> FOCUSED_ANALYTICAL_FEATURES = Set.of(
+            "TOPIC_BLUEPRINT",
+            "STUDY_ASSISTANT",
+            "ANSWER_EVALUATION",
+            "MOCK_INTERVIEW",
+            "QUESTION_GENERATOR",
+            "AI_MENTOR",
+            "RESUME_ANALYZER",
+            "JD_MATCHER"
+    );
 
     private final RestClient restClient;
     private final AiProperties aiProperties;
@@ -142,7 +153,7 @@ public class GeminiGatewayClient {
             Map<String, Object> responseSchema
     ) {
         Map<String, Object> generationConfig = new LinkedHashMap<>();
-        generationConfig.put("temperature", config.getTemperature());
+        generationConfig.put("temperature", resolveFocusedTemperature(config));
         generationConfig.put("maxOutputTokens", config.getMaxOutputTokens());
         generationConfig.put("responseMimeType", "application/json");
         if (responseSchema != null && !responseSchema.isEmpty()) {
@@ -168,6 +179,17 @@ public class GeminiGatewayClient {
                 .body(String.class);
 
         return parseGeminiEnvelope(responseBody, modelName);
+    }
+
+    private double resolveFocusedTemperature(AiConfig config) {
+        if (config == null || config.getTemperature() == null) {
+            return 0.30;
+        }
+        double configured = config.getTemperature().doubleValue();
+        if (FOCUSED_ANALYTICAL_FEATURES.contains(config.getFeatureKey())) {
+            return Math.max(0.25, Math.min(0.35, configured));
+        }
+        return configured;
     }
 
     public float[] generateEmbedding(AiConfig config, String text, int expectedDimension) {

@@ -35,6 +35,7 @@ public class TopicBlueprintService {
     private final PromptTemplateRegistry promptRegistry;
     private final AiExecutionService aiExecutionService;
     private final UserTopicBlueprintRepository blueprintRepository;
+    private final StudentAiContextService studentAiContextService;
     private final ObjectMapper objectMapper;
     private final TransactionTemplate transactionTemplate;
 
@@ -44,6 +45,7 @@ public class TopicBlueprintService {
             PromptTemplateRegistry promptRegistry,
             AiExecutionService aiExecutionService,
             UserTopicBlueprintRepository blueprintRepository,
+            StudentAiContextService studentAiContextService,
             ObjectMapper objectMapper,
             TransactionTemplate transactionTemplate
     ) {
@@ -52,6 +54,7 @@ public class TopicBlueprintService {
         this.promptRegistry = promptRegistry;
         this.aiExecutionService = aiExecutionService;
         this.blueprintRepository = blueprintRepository;
+        this.studentAiContextService = studentAiContextService;
         this.objectMapper = objectMapper;
         this.transactionTemplate = transactionTemplate;
     }
@@ -77,15 +80,20 @@ public class TopicBlueprintService {
                 .getActiveResourcesByTopicIds(List.of(topicId))
                 .getOrDefault(topicId, List.of());
 
-        String ragQuery = buildRagQuery(domain, topic, subtopics);
+        String ragQuery = studentAiContextService.buildEnrichedRagQuery(
+                userId,
+                topicId,
+                buildRagQuery(domain, topic, subtopics)
+        );
         RagRetrievalService.RagRetrievalContext ragCtx = ragRetrievalService.retrieveForQuery(
                 userId,
                 ragQuery,
                 domain != null ? domain.getId() : null,
                 topicId
         );
+        String studentContext = studentAiContextService.buildStudentContextBlock(userId, topicId, false, false);
 
-        String userPrompt = buildPrompt(domain, topic, subtopics, resources, ragCtx);
+        String userPrompt = buildPrompt(domain, topic, subtopics, resources, ragCtx, studentContext);
         AiExecutionService.AiExecutionResult<TopicBlueprintAiPayload> result = aiExecutionService.executeStructured(
                 userId,
                 "TOPIC_BLUEPRINT",
@@ -234,7 +242,8 @@ public class TopicBlueprintService {
             Topic topic,
             List<Subtopic> subtopics,
             List<LearningResource> resources,
-            RagRetrievalService.RagRetrievalContext ragCtx
+            RagRetrievalService.RagRetrievalContext ragCtx,
+            String studentContext
     ) {
         StringBuilder topicCtx = new StringBuilder();
         if (domain != null) {
@@ -266,6 +275,9 @@ public class TopicBlueprintService {
 
         StringBuilder sb = new StringBuilder();
         sb.append(promptRegistry.wrapUntrustedBlock("topic_context", topicCtx.toString().trim())).append("\n\n");
+        if (StringUtils.hasText(studentContext)) {
+            sb.append(promptRegistry.wrapUntrustedBlock("student_context", studentContext)).append("\n\n");
+        }
         if (!subtopicBlock.isEmpty()) {
             sb.append(promptRegistry.wrapUntrustedBlock("subtopics", subtopicBlock.toString().trim())).append("\n\n");
         }

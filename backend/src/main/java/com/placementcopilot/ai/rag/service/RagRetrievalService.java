@@ -19,7 +19,8 @@ import org.springframework.util.StringUtils;
 public class RagRetrievalService {
 
     private static final Logger log = LoggerFactory.getLogger(RagRetrievalService.class);
-    public static final int DEFAULT_TOP_K = 5;
+    public static final int DEFAULT_TOP_K = 4;
+    public static final int RETRIEVAL_CANDIDATE_POOL = 8;
     public static final double DEFAULT_MIN_SIMILARITY = 0.65;
     public static final double RRF_K = 60.0;
     private static final int MAX_CONTEXT_CHARS = 7500;
@@ -39,14 +40,28 @@ public class RagRetrievalService {
     }
 
     public RagRetrievalContext retrieveForQuery(UUID userId, String queryText, UUID domainId, UUID topicId) {
+        return retrieveForQuery(userId, queryText, domainId, topicId, null);
+    }
+
+    public RagRetrievalContext retrieveForQuery(
+            UUID userId,
+            String queryText,
+            UUID domainId,
+            UUID topicId,
+            String enrichmentTerms
+    ) {
         if (!StringUtils.hasText(queryText) || documentRepository.count() == 0) {
             return RagRetrievalContext.empty();
         }
 
-        int candidatePool = DEFAULT_TOP_K * 2;
+        String enrichedQuery = StringUtils.hasText(enrichmentTerms)
+                ? (queryText.trim() + " " + enrichmentTerms.trim()).trim()
+                : queryText.trim();
+
+        int candidatePool = RETRIEVAL_CANDIDATE_POOL;
         List<RagVectorJdbcRepository.RetrievedChunkRow> semanticRows = List.of();
         try {
-            float[] queryVector = embeddingService.embed(userId, queryText.trim());
+            float[] queryVector = embeddingService.embed(userId, enrichedQuery);
             semanticRows = vectorJdbcRepository.findTopSimilarChunks(
                     queryVector,
                     domainId,
@@ -72,18 +87,23 @@ public class RagRetrievalService {
         List<RagVectorJdbcRepository.RetrievedChunkRow> keywordRows = List.of();
         try {
             keywordRows = vectorJdbcRepository.findTopKeywordChunks(
-                    queryText.trim(),
+                    enrichedQuery,
                     domainId,
                     topicId,
                     candidatePool
             );
             if (keywordRows.isEmpty() && topicId != null) {
                 keywordRows = vectorJdbcRepository.findTopKeywordChunks(
-                        queryText.trim(),
+                        enrichedQuery,
                         domainId,
                         null,
                         candidatePool
                 );
+            }
+            if (!semanticRows.isEmpty() && keywordRows.size() > DEFAULT_TOP_K) {
+                keywordRows = keywordRows.stream()
+                        .filter(row -> row.similarity() >= 0.15)
+                        .toList();
             }
         } catch (Exception ex) {
             log.warn("RAG keyword retrieval skipped due to query error: {}", ex.getMessage());

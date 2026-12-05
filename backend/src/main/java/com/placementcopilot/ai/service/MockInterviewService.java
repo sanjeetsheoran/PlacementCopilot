@@ -43,6 +43,7 @@ public class MockInterviewService {
     private final PromptTemplateRegistry promptRegistry;
     private final AiExecutionService aiExecutionService;
     private final AnswerEvaluationService answerEvaluationService;
+    private final StudentAiContextService studentAiContextService;
     private final AiDtoMapper mapper;
     private final TransactionTemplate transactionTemplate;
 
@@ -54,6 +55,7 @@ public class MockInterviewService {
             PromptTemplateRegistry promptRegistry,
             AiExecutionService aiExecutionService,
             AnswerEvaluationService answerEvaluationService,
+            StudentAiContextService studentAiContextService,
             AiDtoMapper mapper,
             TransactionTemplate transactionTemplate
     ) {
@@ -64,6 +66,7 @@ public class MockInterviewService {
         this.promptRegistry = promptRegistry;
         this.aiExecutionService = aiExecutionService;
         this.answerEvaluationService = answerEvaluationService;
+        this.studentAiContextService = studentAiContextService;
         this.mapper = mapper;
         this.transactionTemplate = transactionTemplate;
     }
@@ -92,7 +95,16 @@ public class MockInterviewService {
         ctx.append("Question Number: 1 of ").append(totalQuestions).append("\n");
 
         String previousContext = formatPreviousTurns(req.previousTurns());
+        String studentContext = studentAiContextService.buildStudentContextBlock(
+                userId,
+                topic != null ? topic.getId() : null,
+                true,
+                false
+        );
         String userPrompt = promptRegistry.wrapUntrustedBlock("interview_context", ctx.toString())
+                + (StringUtils.hasText(studentContext)
+                        ? "\n\n" + promptRegistry.wrapUntrustedBlock("student_context", studentContext)
+                        : "")
                 + (StringUtils.hasText(previousContext)
                         ? "\n\n" + promptRegistry.wrapUntrustedBlock("previous_turns", previousContext)
                         : "")
@@ -305,7 +317,17 @@ public class MockInterviewService {
             ctx.append("Identified Gaps: ").append(String.join("; ", evaluation.gaps())).append("\n");
         }
 
+        String studentContext = studentAiContextService.buildStudentContextBlock(
+                state.sessionRef().getUserId(),
+                state.topicRef() != null ? state.topicRef().getId() : null,
+                true,
+                false
+        );
+
         return promptRegistry.wrapUntrustedBlock("interview_context", ctx.toString()) + "\n\n"
+                + (StringUtils.hasText(studentContext)
+                        ? promptRegistry.wrapUntrustedBlock("student_context", studentContext) + "\n\n"
+                        : "")
                 + promptRegistry.wrapUntrustedBlock("conversation_history", conversationHistory) + "\n\n"
                 + promptRegistry.wrapUntrustedBlock("student_answer", lastAnswer) + "\n"
                 + "Generate the next context-aware follow-up interview question.";

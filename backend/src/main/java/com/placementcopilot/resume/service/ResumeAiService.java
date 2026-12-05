@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.placementcopilot.ai.core.AiExecutionService;
 import com.placementcopilot.ai.core.GeminiResponseSchemas;
 import com.placementcopilot.ai.service.PromptTemplateRegistry;
+import com.placementcopilot.ai.service.StudentAiContextService;
 import com.placementcopilot.common.exception.ResourceNotFoundException;
 import com.placementcopilot.domain.service.DomainEnrollmentService;
 import com.placementcopilot.resume.dto.AnalyzeResumeRequest;
@@ -41,6 +42,7 @@ public class ResumeAiService {
     private final ResumeTopicMatcherService topicMatcherService;
     private final PromptTemplateRegistry promptRegistry;
     private final AiExecutionService aiExecutionService;
+    private final StudentAiContextService studentAiContextService;
     private final ObjectMapper objectMapper;
     private final TransactionTemplate transactionTemplate;
 
@@ -52,6 +54,7 @@ public class ResumeAiService {
             ResumeTopicMatcherService topicMatcherService,
             PromptTemplateRegistry promptRegistry,
             AiExecutionService aiExecutionService,
+            StudentAiContextService studentAiContextService,
             ObjectMapper objectMapper,
             TransactionTemplate transactionTemplate
     ) {
@@ -62,6 +65,7 @@ public class ResumeAiService {
         this.topicMatcherService = topicMatcherService;
         this.promptRegistry = promptRegistry;
         this.aiExecutionService = aiExecutionService;
+        this.studentAiContextService = studentAiContextService;
         this.objectMapper = objectMapper;
         this.transactionTemplate = transactionTemplate;
     }
@@ -83,7 +87,11 @@ public class ResumeAiService {
         String targetBlock = "Target Role: " + (targetRole != null ? targetRole : "Software Engineer / Placement Candidate")
                 + "\nEnrolled Domains: " + (StringUtils.hasText(ctx.enrolledDomains()) ? ctx.enrolledDomains() : "Common Foundation");
 
+        String studentContext = studentAiContextService.buildStudentContextBlock(userId, null, false, true);
         String userPrompt = promptRegistry.wrapUntrustedBlock("target_context", targetBlock) + "\n\n"
+                + (StringUtils.hasText(studentContext)
+                        ? promptRegistry.wrapUntrustedBlock("student_context", studentContext) + "\n\n"
+                        : "")
                 + promptRegistry.wrapUntrustedBlock("student_resume", ctx.resumeText());
 
         AiExecutionService.AiExecutionResult<ResumeAnalyzerAiPayload> res = aiExecutionService.executeStructured(
@@ -135,7 +143,11 @@ public class ResumeAiService {
         if (targetRole != null) meta.append("Target Role: ").append(targetRole).append("\n");
         if (companyName != null) meta.append("Company: ").append(companyName).append("\n");
 
+        String studentContext = studentAiContextService.buildStudentContextBlock(userId, null, false, true);
         String userPrompt = (meta.length() > 0 ? promptRegistry.wrapUntrustedBlock("target_context", meta.toString()) + "\n\n" : "")
+                + (StringUtils.hasText(studentContext)
+                        ? promptRegistry.wrapUntrustedBlock("student_context", studentContext) + "\n\n"
+                        : "")
                 + promptRegistry.wrapUntrustedBlock("student_resume", ctx.resumeText()) + "\n\n"
                 + promptRegistry.wrapUntrustedBlock("job_description", req.jobDescriptionText().trim()) + "\n\n"
                 + promptRegistry.wrapUntrustedBlock("syllabus_topics", catalogBlock);

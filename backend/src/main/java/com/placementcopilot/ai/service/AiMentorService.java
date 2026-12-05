@@ -39,6 +39,7 @@ public class AiMentorService {
     private final AiMessageRepository messageRepository;
     private final PromptTemplateRegistry promptRegistry;
     private final AiExecutionService aiExecutionService;
+    private final StudentAiContextService studentAiContextService;
     private final AiDtoMapper mapper;
     private final TransactionTemplate transactionTemplate;
 
@@ -51,6 +52,7 @@ public class AiMentorService {
             AiMessageRepository messageRepository,
             PromptTemplateRegistry promptRegistry,
             AiExecutionService aiExecutionService,
+            StudentAiContextService studentAiContextService,
             AiDtoMapper mapper,
             TransactionTemplate transactionTemplate
     ) {
@@ -62,6 +64,7 @@ public class AiMentorService {
         this.messageRepository = messageRepository;
         this.promptRegistry = promptRegistry;
         this.aiExecutionService = aiExecutionService;
+        this.studentAiContextService = studentAiContextService;
         this.mapper = mapper;
         this.transactionTemplate = transactionTemplate;
     }
@@ -169,6 +172,10 @@ public class AiMentorService {
                 }
                 sb.append("\n");
             }
+        }
+        String studentContext = studentAiContextService.buildStudentContextBlock(userId, null, true, true);
+        if (StringUtils.hasText(studentContext)) {
+            sb.append("\n").append(studentContext).append("\n");
         }
         return sb.toString();
     }

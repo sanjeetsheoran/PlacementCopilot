@@ -38,6 +38,7 @@ public class StudyAssistantService {
     private final PromptTemplateRegistry promptRegistry;
     private final AiExecutionService aiExecutionService;
     private final RagRetrievalService ragRetrievalService;
+    private final StudentAiContextService studentAiContextService;
     private final AiDtoMapper mapper;
     private final TransactionTemplate transactionTemplate;
 
@@ -48,6 +49,7 @@ public class StudyAssistantService {
             PromptTemplateRegistry promptRegistry,
             AiExecutionService aiExecutionService,
             RagRetrievalService ragRetrievalService,
+            StudentAiContextService studentAiContextService,
             AiDtoMapper mapper,
             TransactionTemplate transactionTemplate
     ) {
@@ -57,6 +59,7 @@ public class StudyAssistantService {
         this.promptRegistry = promptRegistry;
         this.aiExecutionService = aiExecutionService;
         this.ragRetrievalService = ragRetrievalService;
+        this.studentAiContextService = studentAiContextService;
         this.mapper = mapper;
         this.transactionTemplate = transactionTemplate;
     }
@@ -99,11 +102,13 @@ public class StudyAssistantService {
         }
 
         boolean useRag = !Boolean.FALSE.equals(req.includeRagContext());
+        String enrichedRagQuery = studentAiContextService.buildEnrichedRagQuery(userId, ctx.topicId(), req.message());
         RagRetrievalService.RagRetrievalContext ragCtx = useRag
-                ? ragRetrievalService.retrieveForQuery(userId, req.message(), ctx.domainId(), ctx.topicId())
+                ? ragRetrievalService.retrieveForQuery(userId, enrichedRagQuery, ctx.domainId(), ctx.topicId())
                 : RagRetrievalService.RagRetrievalContext.empty();
+        String studentContext = studentAiContextService.buildStudentContextBlock(userId, ctx.topicId(), false, false);
 
-        String userPrompt = buildPrompt(ctx, ragCtx, req.message());
+        String userPrompt = buildPrompt(ctx, ragCtx, studentContext, req.message());
         AiExecutionService.AiExecutionResult<StudyAssistantAiPayload> result = aiExecutionService.executeStructured(
                 userId,
                 "STUDY_ASSISTANT",
@@ -197,11 +202,15 @@ public class StudyAssistantService {
     private String buildPrompt(
             StudyContext ctx,
             RagRetrievalService.RagRetrievalContext ragCtx,
+            String studentContext,
             String rawMessage
     ) {
         StringBuilder sb = new StringBuilder();
         if (StringUtils.hasText(ctx.topicContext())) {
             sb.append(promptRegistry.wrapUntrustedBlock("topic_context", ctx.topicContext())).append("\n\n");
+        }
+        if (StringUtils.hasText(studentContext)) {
+            sb.append(promptRegistry.wrapUntrustedBlock("student_context", studentContext)).append("\n\n");
         }
         if (ragCtx != null && ragCtx.hasSources()) {
             sb.append(promptRegistry.wrapUntrustedBlock("rag_sources", ragCtx.formattedSourcesBlock())).append("\n\n");
